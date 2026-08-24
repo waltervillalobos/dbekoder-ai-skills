@@ -7,7 +7,7 @@ through Claude Code's own plugin system rather than a homemade convention.
 ## Install
 
 ```
-/plugin marketplace add dbekoder/dbekoder-ai-skills
+/plugin marketplace add waltervillalobos/dbekoder-ai-skills
 /plugin install document-toolkit@dbekoder-ai-skills
 ```
 
