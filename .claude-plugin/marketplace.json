@@ -1,0 +1,16 @@
+{
+  "name": "dbekoder-ai-skills",
+  "description": "Walter Villalobos's personal Claude Code skills, packaged as an installable plugin marketplace.",
+  "owner": {
+    "name": "Walter Villalobos",
+    "email": "beko4coding@outlook.com"
+  },
+  "plugins": [
+    {
+      "name": "document-toolkit",
+      "source": "./plugins/document-toolkit",
+      "description": "Document ingestion and conversion skills: turn PDFs, Office files, media and web pages into Markdown.",
+      "version": "1.0.0"
+    }
+  ]
+}

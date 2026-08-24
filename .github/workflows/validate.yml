@@ -1,0 +1,48 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Claude Code CLI
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Validate marketplace manifest
+        run: claude plugin validate . --strict
+
+      - name: Validate document-toolkit plugin
+        run: claude plugin validate ./plugins/document-toolkit --strict
+
+      - name: Check plugin/marketplace version sync
+        run: bash scripts/check_version_sync.sh
+
+      - name: Syntax-check Python scripts
+        run: |
+          shopt -s nullglob globstar
+          files=(plugins/**/scripts/*.py)
+          if [ "${#files[@]}" -gt 0 ]; then
+            python3 -m py_compile "${files[@]}"
+          fi
+
+      - name: Syntax-check shell scripts
+        run: |
+          shopt -s nullglob globstar
+          files=(plugins/**/scripts/*.sh)
+          if [ "${#files[@]}" -gt 0 ]; then
+            bash -n "${files[@]}"
+          fi

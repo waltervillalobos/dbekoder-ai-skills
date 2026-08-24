@@ -1,0 +1,11 @@
+{
+  "name": "document-toolkit",
+  "version": "1.0.0",
+  "description": "Document ingestion and conversion skills: turn PDFs, Office files, media and web pages into Markdown.",
+  "author": {
+    "name": "Walter Villalobos",
+    "email": "beko4coding@outlook.com"
+  },
+  "homepage": "https://github.com/dbekoder/dbekoder-ai-skills",
+  "keywords": ["markdown", "documents", "pdf", "conversion", "ocr"]
+}
