@@ -68,8 +68,10 @@ These are the load-bearing rules — see `docs/CONTRIBUTING.md` for full detail 
   under `userConfig` with `"sensitive": true`, exposed at runtime as `${user_config.KEY}`.
 - **Versioning**: SemVer lives in each plugin's `plugin.json` and must be mirrored in
   `marketplace.json` — `scripts/check_version_sync.sh` enforces this in CI. Git tags are
-  scoped per plugin (`document-toolkit@1.0.0`), so multiple plugins keep independent version
-  lines in one repo. Bump criteria are specific to skills, not APIs:
+  scoped per plugin using `{name}--v{version}` (e.g. `document-toolkit--v1.0.0`), cut with
+  `claude plugin tag` rather than a hand-rolled `git tag`, since it validates `plugin.json`
+  against the marketplace entry. Multiple plugins keep independent version lines in one repo.
+  Bump criteria are specific to skills, not APIs:
   - **patch** — wording, examples, fixing a step
   - **minor** — new skill, new reference, added capability
   - **major** — `description` changes such that it alters *when* the skill triggers (it's the

@@ -47,8 +47,15 @@ receives your change. The same version must also be reflected in the matching en
 `.claude-plugin/marketplace.json` — CI (`scripts/check_version_sync.sh`) fails the build if
 they diverge.
 
-Git tags are scoped per plugin: `document-toolkit@1.0.0`. One repo, independent version lines
-per plugin.
+Git tags are scoped per plugin, using the `{name}--v{version}` convention (e.g.
+`document-toolkit--v1.0.0`). One repo, independent version lines per plugin. Cut the tag with
+`claude plugin tag`, not a hand-rolled `git tag` — it validates that `plugin.json` and the
+enclosing `marketplace.json` entry agree before tagging:
+
+```bash
+claude plugin tag ./plugins/document-toolkit --dry-run   # inspect first
+claude plugin tag ./plugins/document-toolkit --push -m "document-toolkit %s"
+```
 
 ### Bump criteria (skills, not APIs)
 
